@@ -26,6 +26,7 @@
 @media (orientation:landscape) and (max-height:520px){#lock{gap:12px}#lock form{gap:10px}}
 #lock .remember{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer}
 #lock .remember input{width:22px;height:22px;accent-color:#e58a22}
+#lock small{font-size:.86rem;color:#c9a97c}#lock small a{color:inherit}
 #lock.busy form{opacity:.92}
 </style>
 </head>
@@ -41,6 +42,7 @@
     <button>Unlock</button>
     <p role="status"></p>
   </form>
+  <small>Music: <a href="https://incompetech.com">Life of Riley by Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, trimmed</small>
 </main>
 <noscript><p style="padding:2rem">This page needs JavaScript to open.</p></noscript>
 <script id="lock-script">
@@ -100,7 +102,9 @@
     }
     const style = document.createElement('style')
     style.textContent = css.replace(/url\((\.\.\/|\.\/)([^)]+)\)/g, (_, up, name) => `url(${urls[up === '../' ? name : 'assets/' + name]})`)
+    style.textContent += '.album::after{content:"Music: Life of Riley by Kevin MacLeod (incompetech.com), CC BY 4.0, trimmed";display:block;padding:26px 6px 0;text-align:center;font-size:.95rem;opacity:.8}'
     document.head.append(style)
+    urls['audio/tune.mp3'] = 'life-of-riley.mp3'
     window.__unlocked = urls
     input.blur()
     await import(js)
